@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BH Management App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2e7d32">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-info">
+                <div class="status-dot"></div>
+                <h1>BH Management System</h1>
+            </div>
+            <button id="installBtn" class="install-button" style="display: none;">Install App</button>
+        </header>
+
+        <main class="main-content">
+            <div id="dbStatus" class="db-status loading">Connecting to Cloud...</div>
+
+            <!-- Dashboard Stats -->
+            <section class="stats-grid">
+                <div class="card green-card"><h3>Total Rooms</h3><p class="stat-number" id="totalRooms">10</p></div>
+                <div class="card blue-card"><h3>Tenants</h3><p class="stat-number" id="totalTenants">0</p></div>
+                <div class="card orange-card"><h3>Vacant</h3><p class="stat-number" id="vacantRooms">10</p></div>
+            </section>
+
+            <!-- Online Booking Form -->
+            <section class="action-section">
+                <h2>Online Room Booking</h2>
+                <form id="bookingForm" class="bh-form">
+                    <input type="text" id="bookName" placeholder="Full Name" required>
+                    <select id="bookRoom" required>
+                        <option value="">Select Room...</option>
+                        <option value="Room 101">Room 101</option>
+                        <option value="Room 102">Room 102</option>
+                    </select>
+                    <input type="date" id="bookDate" required>
+                    <button type="submit" class="submit-btn" style="background-color: #1a73e8;">Book Room</button>
+                </form>
+            </section>
+
+            <!-- QR Scanner Container -->
+            <section class="action-section">
+                <h2>Scan QR for Check-in</h2>
+                <div id="reader" style="width: 100%; border-radius: 8px; overflow: hidden;"></div>
+                <p id="scanResult" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+            </section>
+
+            <!-- Data Table -->
+            <section class="list-section">
+                <h2>Nangungupahan List</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Name</th><th>Room</th><th>Status</th></tr></thead>
+                        <tbody id="tenantTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SDKs: Firebase at QR Library -->
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="script.js"></script>
+</body>
+</html>
